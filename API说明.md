@@ -97,3 +97,5 @@ var smv = new SMValidator('querySelector', {
   "!"表示不使用规则的消息，只显示选择的html及其内容
 
 - `blur、manul、server` 对应blur、manul和server属性
+
+优先级：field选项 > 局部选项 > 全局选项
