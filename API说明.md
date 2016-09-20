@@ -2,9 +2,8 @@
 ## 全局选项
 ``` javascript
 SMValidator.config({
-  noServerMessage: '', //使用了server，但是还没手动验证时的默认提示消息
-  requiredMessage: '', //required规则的提示，required规则不能覆盖
-  server: false, //标志是否由服务器来验证，配置forceFlag来处理结果，一般不需要全局设置，而是针对特定的input来设置
+  required: '', //表示字段必填的提示消息
+  server: '', //表示字段需要服务器验证的提示消息
   manul: false,  //是否手动使用js验证
   blur: false,  //是否焦点离开时验证
   failStyle: null,  //验证失败时给input添加的style属性，设置为true则禁用此属性
@@ -38,7 +37,8 @@ SMValidator.reset([input]｜selector);  //可传入input数组或选择器描述
 ## 局部选项
 ``` javascript
 var smv = new SMValidator('querySelector', {
-  server: false,
+  required: '',
+  server: '',
   manul: false,
   blur: false,
   failStyle: null,
@@ -54,8 +54,8 @@ var smv = new SMValidator('querySelector', {
     //字符串规则请看下面的HTML选项
     field1Name: [/abc/, 'message'],
     field2Name: function(val){ return /abc/.test(val) || 'message';},
-    field3Name: '/abc/i/message;rule1;rule2(0,10);blur;manul;server',
-    field4Name: 'required;failStyle(...);failCss(error,+error2);failHtml(!...);passStyle(...);passCss(...);passHtml(!...)',
+    field3Name: '/abc/i/message;rule1;rule2(0,10);blur;manul;server;required',
+    field4Name: 'failStyle(...);failCss(error,+error2);failHtml(!...);passStyle(...);passCss(...);passHtml(!...)',
     field5Name: {
       rule: 'rule1;rule2(0,10)'|Array|Function,  //字符串类型仅限于规则名，不支持failStyle等属性
       failStyle: null,
@@ -66,7 +66,8 @@ var smv = new SMValidator('querySelector', {
       passHtml: '',
       passCss: '',
       pass: null, //成功时的回调函数，绑定this为input
-      server: false,
+      required: false, //boolean or string
+      server: false, //boolean or string
       manul: false,
       blur: false
     }
