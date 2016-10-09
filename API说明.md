@@ -4,6 +4,7 @@
 SMValidator.config({
   required: '', //表示字段必填的提示消息
   server: '', //表示字段需要服务器验证的提示消息
+  short: false, //submit提交时是否短路验证
   manul: false,  //是否手动使用js验证
   blur: false,  //是否焦点离开时验证
   failStyle: null,  //验证失败时给input添加的style属性，设置为true则禁用此属性
@@ -39,6 +40,7 @@ SMValidator.reset([input]｜selector);  //可传入input数组或选择器描述
 var smv = new SMValidator('querySelector', {
   required: '',
   server: '',
+  short: false,
   manul: false,
   blur: false,
   failStyle: null,
