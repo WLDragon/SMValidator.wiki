@@ -5,8 +5,10 @@ SMValidator.config({
   required: '', //表示字段必填的提示消息
   server: '', //表示字段需要服务器验证的提示消息
   short: false, //submit提交时是否短路验证
+  disinput: false, //是否禁用输入变化时验证
+  disfocus: false, //是否禁用在input获得焦点时清除样式
+  disblur: false,  //是否禁用失去焦点时验证
   manul: false,  //是否手动使用js验证
-  blur: false,  //是否焦点离开时验证
   failStyle: null,  //验证失败时给input添加的style属性，设置为true则禁用此属性
   failHtml: '',  //显示消息的html模板，自动添加到input的后面，如果是选择器则只会把消息填到选择的标签里
   failCss: ['error', '+error'],  //验证失败时给input添加的样式类名，+号表示往上一层，把样式添加到父标签
@@ -24,9 +26,10 @@ SMValidator.config({
 /**
 设置了manul:true，需要手动验证
 options {
-  serverMessage: '', //传递服务器验证的消息
-  forceFlag: 0, //强行设置验证结果，0没验证 1通过 2失败
-  locate: false //是否定位到第一个验证失败的表单
+  forceFlag //强行设置验证结果，0没验证 1通过 2失败
+  locate //是否定位到第一个验证失败的表单
+  short //是否遇到验证失败的表单后就跳出
+  serverMessage //服务器返回来的消息，用于设置带有server属性的验证
 }
 */
 SMValidator.validate([input]｜selector, options);  //手动验证，可传入input数组或选择器描述符
@@ -41,8 +44,10 @@ var smv = new SMValidator('querySelector', {
   required: '',
   server: '',
   short: false,
+  disinput: false,
+  disfocus: false,
+  disblur: false,
   manul: false,
-  blur: false,
   failStyle: null,
   failHtml: '',
   failCss: '',
@@ -56,14 +61,14 @@ var smv = new SMValidator('querySelector', {
     //字符串规则请看下面的HTML选项
     field1Name: [/abc/, 'message'],
     field2Name: function(val){ return /abc/.test(val) || 'message';},
-    field3Name: '/abc/i/message;rule1;rule2(0,10);blur;manul;server;required',
-    field4Name: 'failStyle(...);failCss(error,+error2);failHtml(!...);passStyle(...);passCss(...);passHtml(!...)',
+    field3Name: '/abc/i/message|rule1|rule2(0,10)|blur|manul|server|required',
+    field4Name: 'failStyle(...)|failCss(error,+error2)|failHtml(!...)|passStyle(...)|passCss(...)|passHtml(!...)',
     field5Name: {
-      rule: 'rule1;rule2(0,10)'|Array|Function,  //字符串类型仅限于规则名，不支持failStyle等属性
+      rule: 'rule1|rule2(0,10)'或Array或Function,  //字符串类型仅限于规则名，不支持failStyle等属性
       failStyle: null,
       failHtml: '',
       failCss: '',
-      fail:null, //验证失败时的回调函数，绑定this为input
+      fail:null, //验证失败时的回调函数fun(msg){}，绑定this为input
       passStyle: null,
       passHtml: '',
       passCss: '',
@@ -71,7 +76,9 @@ var smv = new SMValidator('querySelector', {
       required: false, //boolean or string
       server: false, //boolean or string
       manul: false,
-      blur: false
+      disinput: false,
+      disfocus: false,
+      disblur: false
     }
   },
   submit: function(valid, form) {
@@ -84,12 +91,12 @@ var smv = new SMValidator('querySelector', {
 
 ## HTML选项
 ``` html
-<input data-rule="/abc/i/message;rule1;rule2(0,10);blur;manul;server">
-<input data-rule="required;failStyle(...);failCss(+..);failHtml(!...);passStyle(...);passCss(++.);passHtml(!...)">
+<input data-rule="/abc/i/message|rule1|rule2(0,10)|blur|manul|server">
+<input data-rule="required|failStyle(...)|failCss(+..)|failHtml(!...)|passStyle(...)|passCss(++.)|passHtml(!...)">
 ```
 - / 正则规则，/abc/message或/abc/i/message
 
-- `rule1;rule2(0,10)`自定义验证规则的函数名，不带参数或带任意参数
+- `rule1|rule2(0,10)`自定义验证规则的函数名，不带参数或带任意参数
 
 - `failStyle(...)` eg. `failStyle({'color':'red'})`
 
