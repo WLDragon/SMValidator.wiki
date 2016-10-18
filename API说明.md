@@ -6,8 +6,8 @@ SMValidator.config({
   server: '', //表示字段需要服务器验证的提示消息
   short: false, //submit提交时是否短路验证
   disinput: false, //是否禁用输入变化时验证
-  disfocus: false, //是否禁用在input获得焦点时清除样式
   disblur: false,  //是否禁用失去焦点时验证
+  focus: false, //input获得焦点时清除样式
   manul: false,  //是否手动使用js验证
   failStyle: null,  //验证失败时给input添加的style属性，设置为true则禁用此属性
   failHtml: '',  //显示消息的html模板，自动添加到input的后面，如果是选择器则只会把消息填到选择的标签里
@@ -45,7 +45,7 @@ var smv = new SMValidator('querySelector', {
   server: '',
   short: false,
   disinput: false,
-  disfocus: false,
+  focus: false,
   disblur: false,
   manul: false,
   failStyle: null,
@@ -61,7 +61,7 @@ var smv = new SMValidator('querySelector', {
     //字符串规则请看下面的HTML选项
     field1Name: [/abc/, 'message'],
     field2Name: function(val){ return /abc/.test(val) || 'message';},
-    field3Name: '/abc/i/message|rule1|rule2(0,10)|blur|manul|server|required',
+    field3Name: '/abc/i/message|rule1|rule2(0,10)|disblur|manul|server|required',
     field4Name: 'failStyle(...)|failCss(error,+error2)|failHtml(!...)|passStyle(...)|passCss(...)|passHtml(!...)',
     field5Name: {
       rule: 'rule1|rule2(0,10)'或Array或Function,  //字符串类型仅限于规则名，不支持failStyle等属性
@@ -77,7 +77,7 @@ var smv = new SMValidator('querySelector', {
       server: false, //boolean or string
       manul: false,
       disinput: false,
-      disfocus: false,
+      focus: false,
       disblur: false
     }
   },
@@ -91,7 +91,7 @@ var smv = new SMValidator('querySelector', {
 
 ## HTML选项
 ``` html
-<input data-rule="/abc/i/message|rule1|rule2(0,10)|blur|manul|server">
+<input data-rule="/abc/i/message|rule1|rule2(0,10)|disblur|!focus|manul|server">
 <input data-rule="required|failStyle(...)|failCss(+..)|failHtml(!...)|passStyle(...)|passCss(++.)|passHtml(!...)">
 ```
 - / 正则规则，/abc/message或/abc/i/message
@@ -106,6 +106,6 @@ var smv = new SMValidator('querySelector', {
 - `failHtml(...)` eg. `failHtml(<div></div>)或failHtml(#divId)`
   "!"表示不使用规则的消息，只显示选择的html及其内容
 
-- `blur、manul、server` 对应blur、manul和server属性
+- `disblur、manul、server` 对应disblur、manul和server属性，设置为false否在前面加'!'
 
 优先级：field选项 > 局部选项 > 全局选项
