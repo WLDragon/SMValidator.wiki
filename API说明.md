@@ -3,7 +3,7 @@
 ``` javascript
 SMValidator.config({
   required: '', //表示字段必填的提示消息
-  server: '', //表示字段需要服务器验证的提示消息
+  async: '', //表示字段需要异步验证的提示消息
   short: false, //submit提交时是否短路验证
   disinput: false, //是否禁用输入变化时验证
   disblur: false,  //是否禁用失去焦点时验证
@@ -29,7 +29,7 @@ options {
   forceFlag //强行设置验证结果，0没验证 1通过 2失败
   locate //是否定位到第一个验证失败的表单
   short //是否遇到验证失败的表单后就跳出
-  serverMessage //服务器返回来的消息，用于设置带有server属性的验证
+  asyncMessage //服务器返回来的消息，用于设置带有async属性的验证
 }
 */
 SMValidator.validate([input]｜selector, options);  //手动验证，可传入input数组或选择器描述符
@@ -42,7 +42,7 @@ SMValidator.reset([input]｜selector);  //可传入input数组或选择器描述
 ``` javascript
 var smv = new SMValidator('querySelector', {
   required: '',
-  server: '',
+  async: '',
   short: false,
   disinput: false,
   focus: false,
@@ -56,15 +56,16 @@ var smv = new SMValidator('querySelector', {
   passCss: '',
   rules: {},
   fields: {
-    //fields里的属性名对应input的name，对应规则可以是数组、函数、字符串和对象四种类型
+    //fields里的属性名对应input的name
+    //值可以是"数组、函数、字符串和对象"四种类型!
     //数组和函数规则请看上面的全局选项，fields里的所以函数规则的函数都只有val一个参数
     //字符串规则请看下面的HTML选项
     field1Name: [/abc/, 'message'],
     field2Name: function(val){ return /abc/.test(val) || 'message';},
-    field3Name: '/abc/i/message|rule1|rule2(0,10)|disblur|manul|server|required',
+    field3Name: '/abc/i/message|rule1|rule2(0,10)|disblur|manul|async|required',
     field4Name: 'failStyle(...)|failCss(error,+error2)|failHtml(!...)|passStyle(...)|passCss(...)|passHtml(!...)',
     field5Name: {
-      rule: 'rule1|rule2(0,10)'或Array或Function,  //字符串类型仅限于规则名，不支持failStyle等属性
+      rule: 'rule1|rule2(0,10)'或Array或Function,  //字符串类型仅限于规则名，不支持required等特性
       failStyle: null,
       failHtml: '',
       failCss: '',
@@ -74,7 +75,7 @@ var smv = new SMValidator('querySelector', {
       passCss: '',
       pass: null, //成功时的回调函数，绑定this为input
       required: false, //boolean or string
-      server: false, //boolean or string
+      async: false, //boolean or string
       manul: false,
       disinput: false,
       focus: false,
@@ -91,7 +92,7 @@ var smv = new SMValidator('querySelector', {
 
 ## HTML选项
 ``` html
-<input data-rule="/abc/i/message|rule1|rule2(0,10)|disblur|!focus|manul|server">
+<input data-rule="/abc/i/message|rule1|rule2(0,10)|disblur|!focus|manul|async">
 <input data-rule="required|failStyle(...)|failCss(+..)|failHtml(!...)|passStyle(...)|passCss(++.)|passHtml(!...)">
 ```
 - / 正则规则，/abc/message或/abc/i/message
@@ -106,6 +107,6 @@ var smv = new SMValidator('querySelector', {
 - `failHtml(...)` eg. `failHtml(<div></div>)或failHtml(#divId)`
   "!"表示不使用规则的消息，只显示选择的html及其内容
 
-- `disblur、manul、server` 对应disblur、manul和server属性，设置为false否在前面加'!'
+- `disblur、manul、async` 对应disblur、manul和async属性，设置为false否在前面加'!'
 
 优先级：field选项 > 局部选项 > 全局选项
