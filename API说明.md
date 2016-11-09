@@ -106,6 +106,7 @@ var smv = new SMValidator('querySelector', {
 
 - `failHtml(...)` eg. `failHtml(<div></div>)或failHtml(#divId)`
   "!"表示不使用规则的消息，只显示选择的html及其内容
+  "*"表示不隐藏消息容器
 
 - `disblur、manul、async` 对应disblur、manul和async属性，设置为false否在前面加'!'
 
